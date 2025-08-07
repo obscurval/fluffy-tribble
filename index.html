@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Card Answer Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f9f9f9;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+    }
+    #question, #result {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Math Card Answer Checker</h1>
+
+  <input type="number" id="cardNumber" placeholder="Enter card number" /><br>
+  <button onclick="loadQuestion()">Load Question</button><br>
+
+  <div id="question"></div>
+
+  <input type="text" id="playerAnswer" placeholder="Enter your answer" /><br>
+  <button onclick="checkAnswer()">Check Answer</button>
+
+  <div id="result"></div>
+
+  <script>
+    const correctAnswers = {
+      1: {
+        type: "Rational Equation",
+        question: "1/(x+1) = 2. What is x?",
+        answer: "-0.5"
+      },
+      2: {
+        type: "Inequality",
+        question: "2x - 3 > 5. What is the solution?",
+        answer: "x > 4"
+      },
+      3: {
+        type: "Function",
+        question: "f(x) = x² + 1. Find f(3)",
+        answer: "10"
+      }
+    };
+
+    let currentCard = null;
+
+    function loadQuestion() {
+      const card = parseInt(document.getElementById("cardNumber").value);
+      const data = correctAnswers[card];
+
+      if (!data) {
+        document.getElementById("question").innerText = "Card not found.";
+        currentCard = null;
+        return;
+      }
+
+      document.getElementById("question").innerText = `${data.type}: ${data.question}`;
+      document.getElementById("result").innerText = "";
+      currentCard = card;
+    }
+
+    function checkAnswer() {
+      if (!currentCard) {
+        document.getElementById("result").innerText = "Please load a question first.";
+        return;
+      }
+
+      const playerAnswer = document.getElementById("playerAnswer").value.trim();
+      const correct = correctAnswers[currentCard].answer.trim();
+
+      if (playerAnswer.toLowerCase() === correct.toLowerCase()) {
+        document.getElementById("result").innerText = "✅ Correct!";
+      } else {
+        document.getElementById("result").innerText = "❌ Wrong.";
+      }
+    }
+  </script>
+</body>
+</html>
